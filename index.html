@@ -64,7 +64,9 @@ svg.lucide{width:18px;height:18px;stroke-width:2;flex-shrink:0}
 .m-bar,.m-spacer,.m-auth-top,.m-agenda,.m-lbl{display:none}
 .mobile-menu{display:none;padding:8px 24px 20px}.mobile-menu.open{display:block}
 .mobile-menu a{display:block;padding:12px 4px;font-weight:600;border-bottom:1px solid rgba(180,202,211,.5)}
-.mobile-menu .row{margin-top:14px}
+.mobile-menu .row{margin-top:18px;flex-wrap:nowrap;gap:10px}
+.mobile-menu a.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-bottom:0;border-radius:999px;font-weight:600;text-align:center}
+.mobile-menu a.btn-ghost{border:1px solid var(--sky)}
 @media(max-width:920px){.nav-links,.hide-m{display:none!important}.burger{display:grid}}
 /* Hero */
 .hero{position:relative;margin:8px 24px 0;border-radius:30px;overflow:hidden;min-height:640px;display:flex;align-items:flex-end;color:#fff}
@@ -273,7 +275,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
 .avatar{width:var(--s,32px);height:var(--s,32px);border-radius:50%;display:inline-grid;place-items:center;font-weight:700;font-size:calc(var(--s,32px) * .38);flex-shrink:0;color:#000}
 /* App shell */
 .app{display:grid;grid-template-columns:268px 1fr;min-height:100vh}
-.sidebar{background:#fff;position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 14px;display:flex;flex-direction:column;z-index:100}
+.sidebar{background:#fff;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:20px 14px 0;display:flex;flex-direction:column;z-index:100}
 .sidebar .logo{padding:4px 10px 8px}
 .side-label{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:20px 12px 8px;display:flex;align-items:center;gap:8px}
 .side-link{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;font-weight:500;color:#273036;cursor:pointer;font-size:14.5px;transition:background .12s}
@@ -281,7 +283,8 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
 .side-link.active{background:var(--blue-soft);color:#000;font-weight:700}
 .side-link.active svg.lucide{color:var(--blue-ink)}
 .side-link .count{margin-left:auto;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px}
-.side-user{margin-top:auto;padding:14px 10px 0;border-top:1px solid var(--sky-soft);display:flex;gap:10px;align-items:center}
+.side-user{margin-top:auto;position:sticky;bottom:0;z-index:2;background:#fff;margin-left:-14px;margin-right:-14px;padding:14px 24px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--sky-soft);box-shadow:0 -10px 20px -12px rgba(16,24,40,.12);display:flex;gap:10px;align-items:center}
+.side-spacer{height:16px;flex-shrink:0}
 .side-user div{min-width:0;flex:1}.side-user b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side-backdrop{display:none}
 .topbar{height:76px;display:flex;align-items:center;gap:14px;padding:0 32px;background:rgba(231,228,225,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:sticky;top:0;z-index:40}
@@ -1304,7 +1307,7 @@ function appShell(page, param) {
   return `<div class="app"><aside class="sidebar" id="sidebar">${logo('#/')}
     <div class="side-label">Menu</div>${nav(USER_NAV)}
     ${adm ? `<div class="side-label"><span class="dot-red" style="box-shadow:none;width:7px;height:7px"></span>Administration</div>${nav(ADMIN_NAV)}` : ''}
-    <div class="side-user">${avatar(u, 38)}<div><b>${esc(u.name)}</b><span class="small muted">${adm ? 'Admin view' : 'Member'}</span></div><button class="icon-btn" title="Log out" aria-label="Log out" onclick="logout()"><i data-lucide="log-out"></i></button></div></aside>
+    <div class="side-spacer"></div><div class="side-user">${avatar(u, 38)}<div><b>${esc(u.name)}</b><span class="small muted">${adm ? 'Admin view' : 'Member'}</span></div><button class="icon-btn" title="Log out" aria-label="Log out" onclick="logout()"><i data-lucide="log-out"></i></button></div></aside>
    <div class="side-backdrop" id="sideback" onclick="toggleSide()"></div>
    <div class="app-main"><header class="topbar"><button class="icon-btn burger-app" aria-label="Open menu" onclick="toggleSide()"><i data-lucide="menu"></i></button>
      <h1>${TITLES[page] || 'Overview'}</h1><span class="sp"></span>
